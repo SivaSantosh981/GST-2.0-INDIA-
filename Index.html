@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GST 2.0: An Infographic Research Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .chat-bubble {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 20px;
+            line-height: 1.5;
+        }
+        .chat-bubble.user {
+            background-color: #073B4C;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        .chat-bubble.ai {
+            background-color: #E2E8F0;
+            color: #1A202C;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        .chat-spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border-left-color: #073B4C;
+            animation: spin 1s ease infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .modal {
+            display: none;
+        }
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center">
+            <h1 class="text-3xl font-extrabold text-[#073B4C]">GST 2.0: A Deep Dive into India's Landmark Tax Reform</h1>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <section class="text-center mb-16">
+            <h2 class="text-xl font-bold text-[#118AB2] uppercase tracking-wider">The Big Picture</h2>
+            <p class="mt-2 max-w-4xl mx-auto text-lg text-slate-600">
+                On September 4, 2025, India initiated a significant overhaul of its Goods and Services Tax framework. The 56th GST Council meet introduced a simplified three-tier structure, fundamentally altering the nation's indirect tax landscape. This report analyzes the new architecture, its sector-wise impact, and the underlying economic objectives.
+            </p>
+        </section>
+
+        <section class="mb-20">
+            <div class="text-center mb-8">
+                <h2 class="text-xl font-bold text-[#118AB2] uppercase tracking-wider">The New Architecture</h2>
+                <h3 class="mt-1 text-3xl font-bold text-slate-800">From Four Tiers to Three</h3>
+                <p class="mt-2 max-w-3xl mx-auto text-slate-600">The primary change is the consolidation of the previous four slabs into a leaner three-slab system. The 12% and 28% rates have been eliminated, with goods re-categorized into the remaining 5% and 18% slabs or the new 40% luxury rate. This chart illustrates the structural shift.</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="chart-container">
+                    <canvas id="slabComparisonChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-xl font-bold text-[#118AB2] uppercase tracking-wider">Sector-wise Impact Analysis</h2>
+                <h3 class="mt-1 text-3xl font-bold text-slate-800">Winners and Losers of the Reform</h3>
+                <p class="mt-2 max-w-3xl mx-auto text-slate-600">The slab restructuring creates a clear demarcation: essentials and key economic drivers receive significant tax relief, while luxury and "sin" goods face higher levies.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h4 class="text-lg font-bold text-slate-800 mb-2">Relief for Household Essentials</h4>
+                    <p class="text-sm text-slate-500 mb-4">Daily necessities and medicines see a major tax cut, aiming to reduce the cost of living.</p>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="householdChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h4 class="text-lg font-bold text-slate-800 mb-2">Boost for Key Industries</h4>
+                    <p class="text-sm text-slate-500 mb-4">The automobile and construction sectors get a boost as key products move out of the highest tax bracket.</p>
+                     <div class="chart-container" style="height: 300px;">
+                        <canvas id="industryChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 md:col-span-2">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-800 mb-2">The New Zero-Tax Category</h4>
+                            <p class="text-sm text-slate-500 mb-4">To improve affordability in critical areas, several services and goods are now exempt from GST.</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center"><span class="text-2xl mr-3">🛡️</span> Health & Life Insurance</li>
+                                <li class="flex items-center"><span class="text-2xl mr-3">⚕️</span> Life-Saving Drugs</li>
+                                <li class="flex items-center"><span class="text-2xl mr-3">🏫</span> School Supplies (Notebooks, Pencils)</li>
+                            </ul>
+                        </div>
+                         <div>
+                            <h4 class="text-lg font-bold text-[#FF6B6B] mb-2">The 40% Sin & Luxury Slab</h4>
+                            <p class="text-sm text-slate-500 mb-4">A new higher tax rate is applied to goods and services deemed non-essential or harmful.</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center"><span class="text-xl mr-3">🚬</span> Tobacco & Pan Masala</li>
+                                <li class="flex items-center"><span class="text-xl mr-3">🥤</span> Sugary & Aerated Drinks</li>
+                                <li class="flex items-center"><span class="text-xl mr-3">🎲</span> Casinos, Betting & Online Gaming</li>
+                                <li class="flex items-center"><span class="text-xl mr-3">🚗</span> Luxury Cars & Large Motorcycles</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <div class="text-center mb-12">
+                <h2 class="text-xl font-bold text-[#118AB2] uppercase tracking-wider">Economic Rationale & Forecast</h2>
+                <h3 class="mt-1 text-3xl font-bold text-slate-800">Stimulating Growth While Managing Revenue</h3>
+                 <p class="mt-2 max-w-3xl mx-auto text-slate-600">The reform is a strategic move to simplify compliance and boost consumption, with the government anticipating long-term gains will offset initial revenue losses.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-[#06D6A0]/10 border-l-4 border-[#06D6A0] p-6 rounded-lg text-center">
+                    <p class="text-lg font-semibold text-slate-700">Projected Inflation Drop</p>
+                    <p class="text-6xl font-extrabold text-[#073B4C] mt-2">-1.1%</p>
+                </div>
+                <div class="bg-[#FFD166]/20 border-l-4 border-[#FFD166] p-6 rounded-lg text-center">
+                    <p class="text-lg font-semibold text-slate-700">Est. Short-Term Revenue Fall</p>
+                    <p class="text-6xl font-extrabold text-[#073B4C] mt-2">₹48k Cr</p>
+                </div>
+            </div>
+
+            <div class="mt-12">
+                <h4 class="text-center text-lg font-semibold text-slate-800 mb-6">The Strategic Flow: From Reform to Growth</h4>
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4 text-center">
+                    <div class="p-4 bg-white rounded-lg shadow-md w-48"><p class="font-semibold">Simplify Compliance</p><p class="text-sm text-slate-500">Fewer slabs, easier filing</p></div>
+                    <div class="text-2xl font-bold text-slate-400">→</div>
+                    <div class="p-4 bg-white rounded-lg shadow-md w-48"><p class="font-semibold">Lower Prices</p><p class="text-sm text-slate-500">On essential goods</p></div>
+                    <div class="text-2xl font-bold text-slate-400">→</div>
+                    <div class="p-4 bg-white rounded-lg shadow-md w-48"><p class="font-semibold">Boost Consumption</p><p class="text-sm text-slate-500">Increased demand</p></div>
+                    <div class="text-2xl font-bold text-slate-400">→</div>
+                    <div class="p-4 bg-[#06D6A0]/20 rounded-lg shadow-md w-48"><p class="font-semibold">Economic Growth</p><p class="text-sm text-slate-500">Compensates revenue</p></div>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+             <div class="text-center mb-8">
+                <h2 class="text-xl font-bold text-[#118AB2] uppercase tracking-wider">Implementation Timeline</h2>
+            </div>
+            <div class="max-w-2xl mx-auto border-l-2 border-[#118AB2] pl-8">
+                <div class="mb-8 relative">
+                     <div class="absolute -left-[41px] top-1 w-5 h-5 bg-[#118AB2] rounded-full border-4 border-white"></div>
+                    <p class="font-bold text-slate-800">September 4, 2025</p>
+                    <p class="text-slate-600">GST 2.0 framework announced at the 56th GST Council meeting.</p>
+                </div>
+                 <div class="relative">
+                    <div class="absolute -left-[41px] top-1 w-5 h-5 bg-[#118AB2] rounded-full border-4 border-white"></div>
+                    <p class="font-bold text-slate-800">September 22, 2025</p>
+                    <p class="text-slate-600">New GST rates and slabs become effective nationwide.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-16 border-t-2 border-slate-200">
+
+        <section class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-[#073B4C] mb-4">GST Guru ✨: Your AI Tax Assistant</h2>
+            <p class="max-w-3xl mx-auto text-md text-slate-600 mb-8">
+                Want to know more? Use our AI assistant to get quick answers about the GST 2.0 reforms. You can also get a quick summary of this entire report.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <button id="summarize-btn" class="bg-[#118AB2] hover:bg-[#073B4C] text-white font-bold py-3 px-6 rounded-full transition-colors duration-300 shadow-lg">Summarize the Report ✨</button>
+                <button id="chat-btn" class="bg-[#FFD166] hover:bg-yellow-500 text-slate-800 font-bold py-3 px-6 rounded-full transition-colors duration-300 shadow-lg">Ask an AI Tax Assistant ✨</button>
+            </div>
+        </section>
+
+        <div id="modal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div id="modal-overlay" class="modal-overlay absolute inset-0"></div>
+            <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full z-10 flex flex-col h-[80vh] overflow-hidden">
+                <div class="flex justify-between items-center p-4 border-b">
+                    <h3 class="text-xl font-bold text-slate-800">AI Tax Assistant ✨</h3>
+                    <button id="close-modal-btn" class="text-slate-500 hover:text-slate-700">&times;</button>
+                </div>
+                <div id="chat-window" class="flex-grow p-4 overflow-y-auto space-y-4 flex flex-col">
+                    <div class="chat-bubble ai self-start">
+                        Hello! I am your AI tax assistant. I can answer your questions about the GST 2.0 reforms. What would you like to know?
+                    </div>
+                </div>
+                <div class="p-4 border-t flex space-x-2">
+                    <input type="text" id="chat-input" class="flex-grow rounded-full px-4 py-2 bg-slate-100 text-slate-800" placeholder="Ask a question..." autocomplete="off">
+                    <button id="send-btn" class="bg-[#118AB2] text-white px-4 py-2 rounded-full hover:bg-[#073B4C] transition-colors duration-300">Send</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+    
+    <footer class="mt-16 bg-slate-800 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-slate-400 text-sm">
+            <p>This infographic is a data-driven analysis based on the announced GST 2.0 reforms. All figures are as reported.</p>
+        </div>
+    </footer>
+
+    <script>
+        const chatWindow = document.getElementById('chat-window');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const summarizeBtn = document.getElementById('summarize-btn');
+        const chatBtn = document.getElementById('chat-btn');
+        const modal = document.getElementById('modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalOverlay = document.getElementById('modal-overlay');
+
+        const sourceContent = `
+            The GST 2.0 reform in India, announced on September 4, 2025, simplifies the tax structure from four slabs (5%, 12%, 18%, 28%) to a new three-tier system (5%, 18%, and a new 40% for sin/luxury goods).
+            This change aims to lower inflation by an estimated 1.1% and stimulate consumption by making essentials like medicines, packaged foods, and household items cheaper (moving from 12-18% to 5%).
+            It also provides tax relief to key industries like automobiles and cement, with tax rates on small cars and two-wheelers dropping from 28% to 18%.
+            The new 40% slab applies to "sin" and luxury items, including tobacco, sugary drinks, casinos, and high-end vehicles.
+            Additionally, health and life insurance, as well as school supplies, are now GST-free (0%).
+            The government anticipates a short-term revenue loss of ₹48,000 crore, expecting a rise in demand to cover the deficit. The new rates are effective from September 22, 2025.
+        `;
+
+        const systemPrompt = "You are an expert tax assistant providing clear and concise information about India's GST 2.0 tax reform. Summarize key points and answer user questions in a friendly, professional tone. If the user asks for a summary, provide a short, clear summary of the key changes. Otherwise, answer their specific question about the reform. Use external information when needed to provide the most accurate and up-to-date answer.";
+
+        async function fetchGeminiResponse(userQuery) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                throw new Error(`API call failed with status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            const candidate = result.candidates?.[0];
+
+            if (candidate && candidate.content?.parts?.[0]?.text) {
+                const text = candidate.content.parts[0].text;
+                let sources = [];
+                const groundingMetadata = candidate.groundingMetadata;
+                if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                    sources = groundingMetadata.groundingAttributions
+                        .map(attribution => attribution.web?.uri)
+                        .filter(uri => uri);
+                }
+                return { text, sources };
+            } else {
+                throw new Error('No content returned from API.');
+            }
+        }
+
+        async function handleSummarize() {
+            const loadingBubble = addChatBubble('...', 'ai', true);
+            try {
+                const query = `Summarize the following text:\n\n${sourceContent}`;
+                const response = await fetchGeminiResponse(query);
+                loadingBubble.textContent = response.text;
+                loadingBubble.classList.remove('chat-spinner');
+            } catch (error) {
+                console.error('Error fetching summary:', error);
+                loadingBubble.textContent = "Sorry, I couldn't generate the summary. Please try again.";
+            }
+        }
+
+        async function handleChat(query) {
+            addChatBubble(query, 'user');
+            const loadingBubble = addChatBubble('...', 'ai', true);
+            try {
+                const response = await fetchGeminiResponse(query);
+                loadingBubble.textContent = response.text;
+                loadingBubble.classList.remove('chat-spinner');
+            } catch (error) {
+                console.error('Error fetching chat response:', error);
+                loadingBubble.textContent = "Sorry, I couldn't get a response. Please try again.";
+            }
+        }
+
+        function addChatBubble(text, type, isLoading = false) {
+            const bubble = document.createElement('div');
+            bubble.classList.add('chat-bubble', type, 'fade-in');
+            if (isLoading) {
+                bubble.classList.add('chat-spinner');
+            } else {
+                bubble.textContent = text;
+            }
+            chatWindow.appendChild(bubble);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+            return bubble;
+        }
+
+        sendBtn.addEventListener('click', () => {
+            const query = chatInput.value.trim();
+            if (query) {
+                handleChat(query);
+                chatInput.value = '';
+            }
+        });
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendBtn.click();
+            }
+        });
+
+        summarizeBtn.addEventListener('click', () => {
+            modal.classList.add('flex');
+            modal.classList.remove('modal');
+            handleSummarize();
+        });
+
+        chatBtn.addEventListener('click', () => {
+            modal.classList.add('flex');
+            modal.classList.remove('modal');
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.add('modal');
+            modal.classList.remove('flex');
+        });
+
+        modalOverlay.addEventListener('click', () => {
+            modal.classList.add('modal');
+            modal.classList.remove('flex');
+        });
+        
+        function wrapLabel(str, maxWidth) {
+            if (str.length <= maxWidth) {
+                return str;
+            }
+            const words = str.split(' ');
+            let lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                const word = words[i];
+                if ((currentLine + " " + word).length > maxWidth) {
+                    lines.push(currentLine);
+                    currentLine = word;
+                } else {
+                    currentLine += " " + word;
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        const tooltipTitleCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const slabCtx = document.getElementById('slabComparisonChart').getContext('2d');
+            new Chart(slabCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['GST 1.0 (Old)', 'GST 2.0 (New)'],
+                    datasets: [
+                        { label: '5%', data: [1, 1], backgroundColor: '#06D6A0', stack: 'a' },
+                        { label: '12%', data: [1, 0], backgroundColor: '#FFD166', stack: 'a' },
+                        { label: '18%', data: [1, 1], backgroundColor: '#118AB2', stack: 'a' },
+                        { label: '28%', data: [1, 0], backgroundColor: '#FF6B6B', stack: 'a' },
+                        { label: '40%', data: [0, 1], backgroundColor: '#073B4C', stack: 'a' }
+                    ]
+                },
+                options: {
+                    ...tooltipTitleCallback,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: { display: false, stacked: true }
+                    },
+                    plugins: {
+                        ...tooltipTitleCallback.plugins,
+                        title: { display: true, text: 'Consolidation of Tax Slabs', font: { size: 16 } },
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            const householdCtx = document.getElementById('householdChart').getContext('2d');
+            const householdLabels = ['FMCG Products', 'Packaged Foods', 'Medicines'].map(l => wrapLabel(l, 16));
+            new Chart(householdCtx, {
+                type: 'bar',
+                data: {
+                    labels: householdLabels,
+                    datasets: [
+                        { label: 'Old Rate', data: [18, 15, 12], backgroundColor: '#FF6B6B' },
+                        { label: 'New Rate', data: [5, 5, 5], backgroundColor: '#06D6A0' }
+                    ]
+                },
+                options: {
+                    ...tooltipTitleCallback,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: { title: { display: true, text: 'GST Rate (%)' } },
+                        y: { grid: { display: false } }
+                    },
+                    plugins: {
+                        ...tooltipTitleCallback.plugins,
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+            
+            const industryCtx = document.getElementById('industryChart').getContext('2d');
+            const industryLabels = ['Small Cars & 2-Wheelers (<350cc)', 'Cement'].map(l => wrapLabel(l, 16));
+            new Chart(industryCtx, {
+                type: 'bar',
+                data: {
+                    labels: industryLabels,
+                    datasets: [
+                        { label: 'Old Rate', data: [28, 28], backgroundColor: '#FF6B6B' },
+                        { label: 'New Rate', data: [18, 18], backgroundColor: '#06D6A0' }
+                    ]
+                },
+                options: {
+                    ...tooltipTitleCallback,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: { title: { display: true, text: 'GST Rate (%)' } },
+                        y: { grid: { display: false } }
+                    },
+                    plugins: {
+                        ...tooltipTitleCallback.plugins,
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        });
+
+        document.getElementById('download-btn').addEventListener('click', () => {
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'gst_2.0_infographic.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+    </script>
+</body>
+</html>
